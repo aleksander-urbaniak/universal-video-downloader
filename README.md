@@ -34,6 +34,40 @@ Now supports **Audio Extraction** (MP3/WAV/M4A), **Resolution Selection** (4K, 1
 * Windows with **PowerShell 5.1** (WPF requires full .NET Framework).
 * Internet access to fetch tools (`yt-dlp`, `ffmpeg`) and media content.
 
+## Installation
+
+1. Download the latest release ZIP and **extract the entire archive** into a new folder. Keep `universal-video-downloader.ps1` alongside the `src` folder.
+2. Open **Windows PowerShell 5.1** (not PowerShell 7) and navigate to the extracted application folder:
+   ```powershell
+   cd "C:\path\to\universal-video-downloader-main"
+   ```
+3. If Windows blocks the downloaded scripts, review and trust the files first, then unblock them:
+   ```powershell
+   Get-ChildItem -File -Recurse -Filter *.ps1 | Unblock-File
+   ```
+4. Launch the application:
+   ```powershell
+   .\universal-video-downloader.ps1
+   ```
+5. Select a save folder, paste a URL or click **Load URL list (.txt)**, then click **Download**. The application downloads required tools automatically when needed.
+
+**Requirements:** Windows, Windows PowerShell 5.1, and internet access. If execution policy prevents launch, consult [Microsoft's PowerShell execution policy documentation](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_execution_policies?view=powershell-5.1). Do not change system-wide policy just to install this app.
+
+## Changelog
+
+### v1.2.1
+- Clarified theme toggle labels and adjusted button sizing.
+
+### v1.2.0
+- Remembered save location and theme; added Windows theme detection and improved batch button layout.
+
+### v1.1.1–v1.1.2
+- Fixed batch-download UI initialization.
+
+### v1.1.0
+- Added sequential URL-list downloads, CSV results, and failed-URL retry exports.
+- Improved session tool reuse, cancellation/error handling, and completion summary.
+
 ## Project Structure 📂
 
 * `universal-video-downloader.ps1`: Entry point that loads the XAML window, wires up UI events, and delegates to helper modules.
